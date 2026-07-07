@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Tickets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="Assests/CSS/index.css">
+</head>
+<body>
+    
+    <div id="navbar">
+    </div>
+
+       <section class="tickets-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Tickets & Prices</h2>
+      <p class="section-subtitle">Select the ticket type that fits your perfect adventure!</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="ticket-card animate-card">
+          <h4 class="ticket-title">Weekday Pass</h4>
+          <p class="ticket-desc">Visit us Monday–Friday and enjoy shorter queues.</p>
+          <ul class="ticket-list">
+            <li>Child: $15</li>
+            <li>Adult: $25</li>
+            <li>Senior: $20</li>
+          </ul>
+          <p class="small-text">
+            One ticket, endless adventure. Experience thrilling rides and fun.
+          </p>
+          <a href="#" data-bs-toggle="modal" data-bs-target="#booking" class="btn ticket-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="ticket-card featured animate-card">
+          <span class="badge-popular">Most Popular</span>
+          <h4 class="ticket-title">Weekend Pass</h4>
+          <p class="ticket-desc">Weekends packed with live shows and extra fun.</p>
+          <ul class="ticket-list">
+            <li>Child: $20</li>
+            <li>Adult: $30</li>
+            <li>Senior: $25</li>
+          </ul>
+          <p class="small-text">
+            Includes access to all premium attractions.
+          </p>
+          <a href="#"  data-bs-toggle="modal" data-bs-target="#booking" class="btn ticket-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="ticket-card animate-card">
+          <h4 class="ticket-title">Family Pack</h4>
+          <p class="ticket-desc">Perfect bundle for families with food vouchers.</p>
+          <ul class="ticket-list">
+            <li>Family of 4: $50</li>
+            <li>Family of 6: $70</li>
+            <li>Extra Member: +$15</li>
+          </ul>
+          <p class="small-text">
+            Complimentary snacks included.
+          </p>
+          <a href="#"  data-bs-toggle="modal" data-bs-target="#booking"  class="btn ticket-btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#booking">
+  Open Booking Modal
+</button> -->
+
+<div class="modal fade" id="booking" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header booking-header">
+        <h5 class="modal-title text-white">🎟 Book Your Ticket</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- FORM (UNCHANGED) -->
+        <form class="row g-3 needs-validation" novalidate id="bookingForm">
+
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control"
+                   pattern="^[A-Za-z\s]+$"
+                   oninput="this.value=this.value.replace(/[^A-Za-z\s]/g,'')"
+                   required>
+            <div class="invalid-feedback">Letters only allowed.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-control"
+                   placeholder="1234 5678 9012 3456"
+                   pattern="^[0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4}$"
+                   required>
+            <div class="invalid-feedback">Invalid card number format.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Expiry (MM/YY)</label>
+            <input type="text" class="form-control"
+                   pattern="^(0[1-9]|1[0-2])\/[0-9]{2}$"
+                   required>
+            <div class="invalid-feedback">Use MM/YY format.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">CVV</label>
+            <input type="password" class="form-control"
+                   pattern="^[0-9]{3}$"
+                   required>
+            <div class="invalid-feedback">CVV must be 3 digits.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" required>
+            <div class="invalid-feedback">Address is required.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Cardholder Name</label>
+            <input type="text" class="form-control"
+                   pattern="^[A-Za-z\s]+$"
+                   oninput="this.value=this.value.replace(/[^A-Za-z\s]/g,'')"
+                   required>
+            <div class="invalid-feedback">Letters only allowed.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Visitor Type</label>
+            <select class="form-select" required>
+              <option value="">Select</option>
+              <option>Child</option>
+              <option>Adult</option>
+              <option>Senior</option>
+            </select>
+            <div class="invalid-feedback">Select visitor type.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Tickets</label>
+            <input type="number" class="form-control" value="1" min="1" required>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Ticket Type</label>
+            <input type="text" class="form-control" value="Weekday Pass" readonly>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn booking-btn">
+              Buy Ticket
+            </button>
+          </div>
+        </form>
+
+        <!-- SLIP -->
+        <div id="receiptBox" class="receipt mt-4 d-none">
+          <h5 class="text-center mb-3">🎫 Booking Slip</h5>
+          <p><strong>Name:</strong> <span id="rName"></span></p>
+          <p><strong>Email:</strong> <span id="rEmail"></span></p>
+          <p><strong>Visitor Type:</strong> <span id="rVisitor"></span></p>
+          <p><strong>Tickets:</strong> <span id="rTickets"></span></p>
+          <p><strong>Ticket Type:</strong> Weekday Pass</p>
+          <p><strong>Payment:</strong> Card **** **** **** <span id="rCard"></span></p>
+
+          <div class="alert alert-success text-center mt-3">
+            🎉 Thank you! Your ticket has been booked successfully.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div id="footer">
+
+        </div>
+
+    
+<script>
+  (() => {
+    const form = document.getElementById('bookingForm');
+    const receipt = document.getElementById('receiptBox');
+  
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+  
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+  
+      const inputs = form.querySelectorAll('input, select');
+  
+      document.getElementById('rName').innerText = inputs[0].value;
+      document.getElementById('rEmail').innerText = inputs[2].value;
+      document.getElementById('rVisitor').innerText = inputs[7].value;
+      document.getElementById('rTickets').innerText = inputs[8].value;
+      document.getElementById('rCard').innerText = inputs[1].value.slice(-4);
+  
+      form.classList.add('d-none');
+      receipt.classList.remove('d-none');
+    });
+  })();
+  </script>
+    <script src="Assests/javascript/nav.js"></script>
+    <script src="Assests/javascript/footer.js"></script>
+    <script src="Assests/javascript/newsletter.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+
+
+</body>
+</html>
